@@ -1,0 +1,26 @@
+[
+  {
+    "source": "fixture", "source_job_id": "job-1", "company": "Acme Cloud",
+    "title": "Senior Backend Engineer", "url": "https://example.com/acme/job-1",
+    "application_url": "https://careers.example.com/acme/job-1", "location_text": "Remote - Worldwide",
+    "remote": true, "remote_evidence": ["workplace type: Remote"],
+    "description": "Workplace type: Remote. Build Python FastAPI microservices on AWS with PostgreSQL and Redis.",
+    "employment_type": "full_time", "salary_text": "$120,000-$160,000",
+    "verification_status": "verified", "discovered_at": "2026-10-05T12:00:00+00:00"
+  },
+  {
+    "source": "fixture", "source_job_id": "job-2", "company": "Example Data",
+    "title": "Software Engineer", "url": "https://example.com/data/job-2",
+    "application_url": "https://careers.example.com/data/job-2", "location_text": "Hybrid - New York",
+    "remote": false, "description": "Hybrid role. Python and SQL.",
+    "verification_status": "rejected", "discovered_at": "2026-10-05T12:00:00+00:00"
+  },
+  {
+    "source": "fixture", "source_job_id": "job-3", "company": "AI Works",
+    "title": "Applied AI Engineer", "url": "https://example.com/ai/job-3",
+    "application_url": "https://careers.example.com/ai/job-3", "location_text": "Remote",
+    "remote": true, "remote_evidence": ["fully remote"],
+    "description": "Fully remote role building AI applications with Python, PyTorch, OpenAI APIs and FastAPI.",
+    "employment_type": "contract", "verification_status": "verified", "discovered_at": "2026-10-05T12:00:00+00:00"
+  }
+]

@@ -1,0 +1,48 @@
+# Copy to data/processed/candidate_profile.yaml after profile extraction/review.
+candidate:
+  name: ""
+  email: ""
+  phone: ""
+  country: ""
+  city: ""
+  timezone: "Asia/Karachi"
+
+experience:
+  total_years: 0
+  seniority: ""
+  employers: []
+  roles: []
+
+skills:
+  languages: []
+  frameworks: []
+  cloud: []
+  data: []
+  ml_ai: []
+  devops: []
+  databases: []
+  tools: []
+
+education: []
+certifications: []
+projects: []
+links:
+  linkedin: ""
+  github: ""
+  portfolio: ""
+
+preferences:
+  remote_only: true
+  target_roles: []
+  acceptable_seniority: ["junior", "mid", "senior", "staff", "lead"]
+  excluded_roles: []
+  countries_allowed: ["WORLDWIDE_REMOTE"]
+  salary_min: null
+  currencies: ["USD", "EUR", "GBP"]
+  employment_types: ["full_time", "contract"]
+
+truth_constraints:
+  never_invent_experience: true
+  never_invent_education: true
+  never_invent_certification: true
+  never_claim_authorization_not_provided: true

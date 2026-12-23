@@ -1,0 +1,29 @@
+# Source registry. The Antigravity discovery agent may add public/documented sources here after verifying current rules/docs.
+# Do not add a source merely because a scraper exists. Default is deny.
+
+sources:
+  greenhouse:
+    adapter: greenhouse_job_board_api
+    enabled: true
+    boards: []
+    evidence_url: https://docs.greenhouse.io/job-board.html
+    discovery_policy: public_get
+  ashby:
+    adapter: ashby_public_job_board_api
+    enabled: true
+    job_boards: []
+    evidence_url: https://developers.ashbyhq.com/docs/public-job-posting-api
+    discovery_policy: public_get
+  company_careers:
+    adapter: browser_discovery
+    enabled: true
+    urls: []
+    discovery_policy: public_pages_only
+  linkedin:
+    adapter: disabled
+    enabled: false
+    discovery_policy: user_provided_material_only
+  indeed:
+    adapter: disabled_by_default
+    enabled: false
+    discovery_policy: only_when_current_terms_or_official_tooling_explicitly_allows

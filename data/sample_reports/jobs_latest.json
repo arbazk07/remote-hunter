@@ -1,0 +1,79 @@
+[
+  {
+    "job": {
+      "source": "fixture",
+      "source_job_id": "job-1",
+      "company": "Acme Cloud",
+      "title": "Senior Backend Engineer",
+      "url": "https://example.com/acme/job-1",
+      "company_url": null,
+      "application_url": "https://careers.example.com/acme/job-1",
+      "location_text": "Remote - Worldwide",
+      "remote": true,
+      "remote_evidence": [
+        "Explicit remote evidence found"
+      ],
+      "employment_type": "full_time",
+      "salary_text": "$120,000-$160,000",
+      "description": "Workplace type: Remote. Build Python FastAPI microservices on AWS with PostgreSQL and Redis.",
+      "skills": [],
+      "posted_at": null,
+      "updated_at": null,
+      "discovered_at": "2026-10-05T12:00:00Z",
+      "verification_status": "verified",
+      "verification_notes": [
+        "Explicit remote evidence found"
+      ]
+    },
+    "match": {
+      "job_key": "fixture:job-1",
+      "score": 0.8167,
+      "priority": "high",
+      "reasons": [
+        "Skill evidence: python, fastapi, postgresql, redis, aws, microservices",
+        "Seniority aligns with 5+ years experience",
+        "Remote status independently verified"
+      ],
+      "gaps": [],
+      "hard_reject_reason": null
+    }
+  },
+  {
+    "job": {
+      "source": "fixture",
+      "source_job_id": "job-3",
+      "company": "AI Works",
+      "title": "Applied AI Engineer",
+      "url": "https://example.com/ai/job-3",
+      "company_url": null,
+      "application_url": "https://careers.example.com/ai/job-3",
+      "location_text": "Remote",
+      "remote": true,
+      "remote_evidence": [
+        "Explicit remote evidence found"
+      ],
+      "employment_type": "contract",
+      "salary_text": null,
+      "description": "Fully remote role building AI applications with Python, PyTorch, OpenAI APIs and FastAPI.",
+      "skills": [],
+      "posted_at": null,
+      "updated_at": null,
+      "discovered_at": "2026-10-05T12:00:00Z",
+      "verification_status": "verified",
+      "verification_notes": [
+        "Explicit remote evidence found"
+      ]
+    },
+    "match": {
+      "job_key": "fixture:job-3",
+      "score": 0.6292,
+      "priority": "medium",
+      "reasons": [
+        "Skill evidence: python, fastapi, pytorch",
+        "Remote status independently verified"
+      ],
+      "gaps": [],
+      "hard_reject_reason": null
+    }
+  }
+]

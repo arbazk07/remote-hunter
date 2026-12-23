@@ -1,0 +1,43 @@
+# Default-deny. Verify current source rules before enabling automation.
+default:
+  discovery: manual_or_public
+  browser_automation: forbidden
+  automated_submission: forbidden
+  captcha: human
+  on_block: stop_source
+
+sources:
+  greenhouse:
+    discovery: allowed_public_get
+    browser_automation: off_by_default
+    automated_submission: employer_credential_only
+    captcha: human
+    on_block: stop_source
+    evidence: https://docs.greenhouse.io/job-board.html
+  ashby:
+    discovery: allowed_public_get
+    browser_automation: off_by_default
+    automated_submission: not_assumed
+    captcha: human
+    on_block: stop_source
+    evidence: https://developers.ashbyhq.com/docs/public-job-posting-api
+  company_careers:
+    discovery: allowed_if_public
+    browser_automation: requires_current_terms_review
+    automated_submission: requires_current_explicit_permission
+    captcha: human
+    on_block: stop_source
+  linkedin:
+    discovery: user_provided_material_only
+    browser_automation: forbidden
+    automated_submission: forbidden
+    captcha: human
+    on_block: stop_source
+    evidence: https://www.linkedin.com/help/linkedin/answer/a1341387/prohibition-of-scraping-software
+  indeed:
+    discovery: only_via_permitted_or_official_tooling
+    browser_automation: prohibited_without_permission
+    automated_submission: prohibited_without_explicit_permission_or_official_tooling
+    captcha: human
+    on_block: stop_source
+    evidence: https://www.indeed.com/legal?hl=en_US

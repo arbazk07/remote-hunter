@@ -1,0 +1,1 @@
+param([string[]]$Boards = @())\n$ErrorActionPreference='Stop'\nif ($Boards.Count -eq 0) { Write-Host 'Pass Ashby job board names as arguments. Example: .\\scripts\\run_ashby_all.ps1 Ashby ExampleCo'; exit 1 }\nforeach ($board in $Boards) { python -m remote_hunter.cli ashby $board }\n

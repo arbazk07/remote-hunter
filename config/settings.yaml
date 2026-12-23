@@ -1,0 +1,36 @@
+﻿project:
+  name: remote-hunter
+  timezone: Asia/Karachi
+  mode: single_candidate
+
+candidate:
+  profile_path: config/candidate_profile.example.yaml
+
+search:
+  remote_only: true
+  tech_only: true
+  lookback_hours: 168
+  max_jobs_per_run: 10000
+  minimum_match_score: 0.52
+  high_priority_match_score: 0.80
+  strong_match_score: 0.90
+  dedupe_across_sources: true
+  verify_before_highlight: true
+
+report:
+  csv_path: data/reports/jobs_latest.csv
+  html_path: data/reports/jobs_latest.html
+  json_path: data/reports/jobs_latest.json
+  top_n: 250
+
+application:
+  default_mode: review_then_submit
+  allow_browser_automation: false
+  allow_api_submission: false
+  require_human_for_unknown_questions: true
+  require_human_for_identity_or_legal_questions: true
+  stop_on_captcha: true
+  stop_on_block: true
+
+storage:
+  sqlite_path: data/remote_hunter.sqlite3
