@@ -7,6 +7,8 @@ import yaml
 
 from .adapters.ashby import AshbyPublicAdapter
 from .adapters.greenhouse import GreenhouseAdapter
+from .adapters.lever import LeverAdapter
+from .adapters.remotive import RemotiveAdapter
 from .dedupe import dedupe_jobs
 from .models import CandidateProfile, Job, MatchResult
 from .policy.guard import PolicyGuard
@@ -105,7 +107,13 @@ def process_jobs(
     return verified_batch, pairs
 
 
-def _discover_source(source: str, token: str, guard: PolicyGuard) -> list[Job]:
+def _discover_source(
+    source: str,
+    token: str,
+    guard: PolicyGuard,
+    *,
+    search: str | None = None,
+) -> list[Job]:
     decision = guard.decide(source, "discover")
     if not decision.allowed:
         raise PermissionError(f"PolicyGuard blocked discovery for '{source}': {decision.reason}")
@@ -114,6 +122,12 @@ def _discover_source(source: str, token: str, guard: PolicyGuard) -> list[Job]:
             return adapter.list_jobs()
     if source == "ashby":
         with AshbyPublicAdapter(token) as adapter:
+            return adapter.list_jobs()
+    if source == "lever":
+        with LeverAdapter(token) as adapter:
+            return adapter.list_jobs()
+    if source == "remotive":
+        with RemotiveAdapter(category=token or None, search=search or None) as adapter:
             return adapter.list_jobs()
     raise ValueError(f"Unsupported discovery source: {source}")
 
@@ -166,6 +180,13 @@ def main(argv: list[str] | None = None) -> int:
     ab = sub.add_parser("ashby", help="Discover jobs from a public Ashby job board")
     ab.add_argument("job_board_name")
 
+    lv = sub.add_parser("lever", help="Discover jobs from a public Lever postings site")
+    lv.add_argument("company_slug")
+
+    rm = sub.add_parser("remotive", help="Discover jobs from Remotive public API")
+    rm.add_argument("--category", default="software-dev")
+    rm.add_argument("--search", default=None)
+
     vd = sub.add_parser("validate-draft", help="Check generated application text against truth guard")
     vd.add_argument("text_file", help="Path to draft text/markdown file")
 
@@ -203,6 +224,12 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "ashby":
         jobs = _discover_source("ashby", args.job_board_name, guard)
         run_label = f"ashby:{args.job_board_name}"
+    elif args.cmd == "lever":
+        jobs = _discover_source("lever", args.company_slug, guard)
+        run_label = f"lever:{args.company_slug}"
+    elif args.cmd == "remotive":
+        jobs = _discover_source("remotive", args.category, guard, search=args.search)
+        run_label = f"remotive:{args.category}"
     elif args.cmd == "run-all":
         registry = load_yaml(registry_path).get("sources", {})
         run_label = "run-all"
@@ -212,6 +239,19 @@ def main(argv: list[str] | None = None) -> int:
         if registry.get("ashby", {}).get("enabled"):
             for board in registry["ashby"].get("job_boards", []):
                 jobs.extend(_discover_source("ashby", board, guard))
+        if registry.get("lever", {}).get("enabled"):
+            for company in registry["lever"].get("companies", []):
+                jobs.extend(_discover_source("lever", company, guard))
+        if registry.get("remotive", {}).get("enabled"):
+            rcfg = registry["remotive"]
+            jobs.extend(
+                _discover_source(
+                    "remotive",
+                    rcfg.get("category", "software-dev"),
+                    guard,
+                    search=rcfg.get("search") or None,
+                )
+            )
     else:
         parser.error(f"Unknown command: {args.cmd}")
         return 2

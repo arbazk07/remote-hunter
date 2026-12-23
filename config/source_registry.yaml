@@ -14,6 +14,19 @@ sources:
     job_boards: []
     evidence_url: https://developers.ashbyhq.com/docs/public-job-posting-api
     discovery_policy: public_get
+  lever:
+    adapter: lever_postings_api
+    enabled: true
+    companies: []
+    evidence_url: https://github.com/lever/postings-api
+    discovery_policy: public_get
+  remotive:
+    adapter: remotive_public_api
+    enabled: false
+    category: software-dev
+    search: ""
+    evidence_url: https://remotive.com/api-documentation
+    discovery_policy: public_get
   company_careers:
     adapter: browser_discovery
     enabled: true

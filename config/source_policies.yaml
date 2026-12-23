@@ -21,6 +21,20 @@ sources:
     captcha: human
     on_block: stop_source
     evidence: https://developers.ashbyhq.com/docs/public-job-posting-api
+  lever:
+    discovery: allowed_public_get
+    browser_automation: off_by_default
+    automated_submission: forbidden
+    captcha: human
+    on_block: stop_source
+    evidence: https://github.com/lever/postings-api
+  remotive:
+    discovery: allowed_public_get
+    browser_automation: off_by_default
+    automated_submission: forbidden
+    captcha: human
+    on_block: stop_source
+    evidence: https://remotive.com/api-documentation
   company_careers:
     discovery: allowed_if_public
     browser_automation: requires_current_terms_review
