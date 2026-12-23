@@ -30,7 +30,9 @@ REMOTE_NEGATIVE_TERMS = (
 
 _NEGATED_NEGATIVE_RE = re.compile(
     r"\b(?:not|no|never|unlike|without|non|zero|instead of|rather than)\s+"
-    r"(?:an?\s+)?(?:on-site|onsite|hybrid|in-office|office-based)\b",
+    r"(?:an?\s+)?(?:on-site|onsite|hybrid|in-office|office-based)"
+    r"(?:\s+(?:roles?|teams?|positions?|work|jobs?))?"
+    r"(?:\s*(?:or|/|and|nor)\s+(?:an?\s+)?(?:on-site|onsite|hybrid|in-office|office-based))?\b",
     flags=re.IGNORECASE,
 )
 

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 import csv
-from html import escape
 import json
+from html import escape
 from pathlib import Path
 from typing import Iterable
 
@@ -85,10 +85,10 @@ def write_html(rows: Iterable[tuple[Job, MatchResult]], path: str) -> None:
         search_blob = f"{job.title} {job.company} {job.location_text} {' '.join(m.reasons)} {' '.join(m.gaps)}".lower()
         gaps_html = f"<p><b>Gaps:</b> {escape(', '.join(m.gaps))}</p>" if m.gaps else ""
         cards.append(
-            f"<article class='card' data-priority='{escape(m.priority, quote=True)}' "
-            f"data-source='{escape(job.source, quote=True)}' "
-            f"data-search='{escape(search_blob, quote=True)}'>"
-            f"<div class='top'><span class='badge badge-{escape(m.priority, quote=True)}'>{escape(m.priority.upper())}</span>"
+            f'<article class="card" data-priority="{escape(m.priority, quote=True)}" '
+            f'data-source="{escape(job.source, quote=True)}" '
+            f'data-search="{escape(search_blob, quote=True)}">'
+            f'<div class="top"><span class="badge badge-{escape(m.priority, quote=True)}">{escape(m.priority.upper())}</span>'
             f"<strong>{m.score:.0%}</strong></div>"
             f"<h2>{escape(job.title)}</h2>"
             f"<h3>{escape(job.company)}</h3>"
@@ -97,7 +97,7 @@ def write_html(rows: Iterable[tuple[Job, MatchResult]], path: str) -> None:
             f"<p>{escape('; '.join(m.reasons) or 'Matched candidate profile')}</p>"
             f"{gaps_html}"
             f"<p><b>Remote evidence:</b> {escape('; '.join(job.remote_evidence) or 'None')}</p>"
-            f"<a href='{escape(apply_url, quote=True)}' target='_blank' rel='noopener noreferrer'>Open application / job page →</a>"
+            f'<a href="{escape(apply_url, quote=True)}" target="_blank" rel="noopener noreferrer">Open application / job page →</a>'
             f"</article>"
         )
 

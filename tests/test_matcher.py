@@ -1,6 +1,8 @@
 from datetime import datetime, timezone
+
 from remote_hunter.models import CandidateProfile, Job
 from remote_hunter.scoring.matcher import score_job
+
 
 def test_remote_good_match():
     p = CandidateProfile(total_years=7, target_roles=["Backend Engineer"], skills={"languages": ["python"], "cloud": ["aws"]}, remote_only=True)
